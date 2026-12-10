@@ -13,16 +13,28 @@ while True:
         expense = {"title": title, "amount": amount}
         expenses.append(expense)
         print("Expense added!")
-        pass
+        
        
     
     elif choice == "2":
-        print(expense)
-        pass
+        if not expenses:
+            print("You haven't added any expenses yet. ")
+        else:
+            for number, expense in enumerate(expenses, start=1):
+                print(f"{number}. {expense['title']} - Rs {expense['amount']}")
+    
     elif choice == "3":
-        print(total)
+        spent = 0
+        for expense in expenses:
+            spent += expense["amount"]
+        remaining = total - spent
+        print(f"Total spent: Rs {spent}")
+        print(f"Remaining budget: Rs {remaining}")
+    
         
-        pass
+
+        
+        
     elif choice == "4":
         break
     else:
