@@ -1,19 +1,29 @@
-total = float(input("What is your total amount? "))
+budget = float(input("What is your budget amount? "))
 expenses = []
 while True:
     print("\n1. Add expense")
     print("2. View expenses")
-    print("3. Show total")
+    print("3. Show budget")
     print("4. Quit")
     choice = input("Choose: ")
     if choice == "1":
-        
         title = input("Expense title: ")
-        amount = float(input("Amount: "))
+        while True:
+            try:
+                
+                amount = float(input("Amount: "))
+                if amount > 0:
+                    break
+                else:
+                    print("Value must be greater than zero. ")
+                    
+                    
+                
+            except ValueError:
+                 print("Please type a number, like 150 or 150.5. ")
         expense = {"title": title, "amount": amount}
         expenses.append(expense)
         print("Expense added!")
-        
        
     
     elif choice == "2":
@@ -27,8 +37,8 @@ while True:
         spent = 0
         for expense in expenses:
             spent += expense["amount"]
-        remaining = total - spent
-        print(f"Total spent: Rs {spent}")
+        remaining = budget - spent
+        print(f"amount spent: Rs {spent}")
         print(f"Remaining budget: Rs {remaining}")
     
         
