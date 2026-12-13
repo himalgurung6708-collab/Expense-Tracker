@@ -38,8 +38,11 @@ while True:
         for expense in expenses:
             spent += expense["amount"]
         remaining = budget - spent
-        print(f"amount spent: Rs {spent}")
-        print(f"Remaining budget: Rs {remaining}")
+        if remaining >= 0:
+            print(f"amount spent: Rs {spent}")
+            print(f"Remaining budget: Rs {remaining}")
+        else:
+            print("You have used more money than your budget. ")
     
         
 
