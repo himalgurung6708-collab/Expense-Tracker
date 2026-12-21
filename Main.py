@@ -1,6 +1,38 @@
 import json
 
 
+def ask_positive(question):
+    while True:
+        try:
+            number = float(input(question))
+            if number > 0:
+                return number
+            print("Value must be greater than zero. ")
+        except ValueError:
+            print("Please type a number, like 150 or 150.5. ")
+
+
+def load_expenses():
+    try:
+        with open("expenses.json", "r") as file:
+            return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_expenses(expenses):
+    with open("expenses.json", "w") as file:
+        json.dump(expenses, file)
+
+
+def add_expense(expenses):
+    title = input("Expense title: ")
+    amount = ask_positive("Amount: ")
+    expenses.append({"title": title, "amount": amount})
+    save_expenses(expenses)
+    print("Expense added!")
+
+
 def show_expenses(expenses):
     if not expenses:
         print("You haven't added any expenses yet. ")
@@ -9,52 +41,44 @@ def show_expenses(expenses):
             print(f"{number}. {expense['title']} - Rs {expense['amount']}")
 
 
-budget = float(input("What is your budget amount? "))
+def total_spent(expenses):
+    spent = 0
+    for expense in expenses:
+        spent += expense["amount"]
+    return spent
 
-try:
-    with open("expenses.json", "r") as file:
-        expenses = json.load(file)
-except FileNotFoundError:
-    expenses = []
 
-while True:
-    print("\n1. Add expense")
-    print("2. View expenses")
-    print("3. Show budget")
-    print("4. Quit")
-    choice = input("Choose: ")
-    if choice == "1":
-        title = input("Expense title: ")
-        while True:
-            try:
-                amount = float(input("Amount: "))
-                if amount > 0:
-                    break
-                else:
-                    print("Value must be greater than zero. ")
-            except ValueError:
-                print("Please type a number, like 150 or 150.5. ")
-        expense = {"title": title, "amount": amount}
-        expenses.append(expense)
-        with open("expenses.json", "w") as file:
-            json.dump(expenses, file)
-        print("Expense added!")
-
-    elif choice == "2":
-        show_expenses(expenses)
-
-    elif choice == "3":
-        spent = 0
-        for expense in expenses:
-            spent += expense["amount"]
-        remaining = budget - spent
-        print(f"Amount spent: Rs {spent}")
-        if remaining >= 0:
-            print(f"Remaining budget: Rs {remaining}")
-        else:
-            print("You have used more money than your budget. ")
-
-    elif choice == "4":
-        break
+def show_summary(expenses, budget):
+    spent = total_spent(expenses)
+    remaining = budget - spent
+    print(f"Amount spent: Rs {spent}")
+    if remaining >= 0:
+        print(f"Remaining budget: Rs {remaining}")
     else:
-        print("Invalid choice. ")
+        print("You have used more money than your budget. ")
+
+
+def main():
+    budget = ask_positive("What is your budget amount? ")
+    expenses = load_expenses()
+
+    while True:
+        print("\n1. Add expense")
+        print("2. View expenses")
+        print("3. Show budget")
+        print("4. Quit")
+        choice = input("Choose: ")
+
+        if choice == "1":
+            add_expense(expenses)
+        elif choice == "2":
+            show_expenses(expenses)
+        elif choice == "3":
+            show_summary(expenses, budget)
+        elif choice == "4":
+            break
+        else:
+            print("Invalid choice. ")
+
+
+main()
