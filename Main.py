@@ -1,5 +1,17 @@
 import json
 
+def search_expenses(expenses):
+    search = input("What are you looking for? ").lower()
+    found = False
+
+    for expense in expenses:
+        if search in expense["title"].lower():
+            print("Result found:")
+            print(f"{expense['title']} - Rs {expense['amount']}")
+            found = True
+
+    if not found:
+        print("No match found.")
 
 def ask_positive(question):
     while True:
@@ -63,10 +75,11 @@ def main():
     expenses = load_expenses()
 
     while True:
-        print("\n1. Add expense")
-        print("2. View expenses")
-        print("3. Show budget")
-        print("4. Quit")
+        print("\n1. Add expense. ")
+        print("2. View expenses. ")
+        print("3. Show budget. ")
+        print("4. Search expenses. ")
+        print("5. To quit. ")
         choice = input("Choose: ")
 
         if choice == "1":
@@ -76,6 +89,8 @@ def main():
         elif choice == "3":
             show_summary(expenses, budget)
         elif choice == "4":
+            search_expenses(expenses)
+        elif choice == "5":
             break
         else:
             print("Invalid choice. ")
